@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row">
+
+        <div class="col-lg-8">
+
+            <h2>{{ berita.judul }}</h2>
+
+            <p class="text-muted">
+                {{ berita.tanggal }}
+            </p>
+
+            {% if berita.gambar %}
+            <img src="{{ berita.gambar.url }}"
+                 class="img-fluid rounded shadow mb-4">
+            {% endif %}
+
+            <p style="text-align:justify;">
+                {{ berita.isi|linebreaks }}
+            </p>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    Berita Terbaru
+
+                </div>
+
+                <div class="card-body">
+
+                    {% for item in terbaru %}
+
+                        <p>
+
+                            <a href="{% url 'detail_berita' item.slug %}">
+                                {{ item.judul }}
+                            </a>
+
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

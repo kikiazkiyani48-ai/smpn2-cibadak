@@ -1,0 +1,19 @@
+.navbar{
+    position: relative;
+    z-index: 9999;
+}
+
+.hero{
+    position: relative;
+    z-index: 1;
+}
+
+.carousel{
+    position: relative;
+    z-index: 1;
+}
+
+.banner{
+    position: relative;
+    z-index: 1;
+}

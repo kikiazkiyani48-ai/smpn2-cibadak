@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ guru.nama }}</title>
+</head>
+<body>
+
+<h1>{{ guru.nama }}</h1>
+
+<img src="{{ guru.foto.url }}" width="250">
+
+<p><b>Jabatan:</b> {{ guru.jabatan }}</p>
+
+<a href="{% url 'guru' %}">Kembali</a>
+
+</body>
+</html>

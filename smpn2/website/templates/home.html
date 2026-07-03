@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Carousel -->
+<div id="carouselSekolah" class="carousel slide carousel-fade mb-5" data-bs-ride="carousel">
+
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselSekolah" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#carouselSekolah" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#carouselSekolah" data-bs-slide-to="2"></button>
+    </div>
+
+    <div class="carousel-inner rounded shadow">
+
+        <div class="carousel-item active">
+            <img src="{% static 'images/slider1.jpg' %}"
+                 class="d-block w-100"
+                 style="height:550px;object-fit:cover;">
+
+            <div class="carousel-caption bg-dark bg-opacity-50 rounded p-3">
+                <h2>Selamat Datang</h2>
+                <p>Website Resmi SMP Negeri 2 Cibadak</p>
+
+                <a href="{% url 'profil' %}" class="btn btn-primary">
+                    Profil Sekolah
+                </a>
+
+                <a href="{% url 'ppdb' %}" class="btn btn-success">
+                    PPDB Online
+                </a>
+
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'images/slider2.jpg' %}"
+                 class="d-block w-100"
+                 style="height:550px;object-fit:cover;">
+
+            <div class="carousel-caption bg-dark bg-opacity-50 rounded p-3">
+                <h2>Sekolah Unggul</h2>
+                <p>Berprestasi • Berkarakter • Berwawasan Lingkungan</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'images/slider3.jpg' %}"
+                 class="d-block w-100"
+                 style="height:550px;object-fit:cover;">
+
+            <div class="carousel-caption bg-dark bg-opacity-50 rounded p-3">
+                <h2>PPDB Tahun Ajaran 2026/2027</h2>
+                <p>Pendaftaran dibuka secara online.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <button class="carousel-control-prev"
+            type="button"
+            data-bs-target="#carouselSekolah"
+            data-bs-slide="prev">
+
+        <span class="carousel-control-prev-icon"></span>
+
+    </button>
+
+    <button class="carousel-control-next"
+            type="button"
+            data-bs-target="#carouselSekolah"
+            data-bs-slide="next">
+
+        <span class="carousel-control-next-icon"></span>
+
+    </button>
+
+</div>
+
+{% endblock %}

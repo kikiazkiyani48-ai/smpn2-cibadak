@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Judul -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary">
+            Berita SMP Negeri 2 Cibadak
+        </h1>
+        <p class="text-muted">
+            Informasi terbaru mengenai kegiatan, prestasi, dan pengumuman sekolah.
+        </p>
+    </div>
+
+    <!-- Headline -->
+    {% if headline %}
+    <div class="card shadow-lg border-0 mb-5">
+
+        {% if headline.gambar %}
+        <img src="{{ headline.gambar.url }}"
+             class="card-img-top"
+             style="height:420px; object-fit:cover;">
+        {% endif %}
+
+        <div class="card-body">
+
+            <small class="text-muted">
+                {{ headline.tanggal }}
+            </small>
+
+            <h2 class="mt-2">
+                {{ headline.judul }}
+            </h2>
+
+            <p>
+                {{ headline.isi|truncatewords:40 }}
+            </p>
+
+            <a href="{% url 'detail_berita' headline.slug %}"
+               class="btn btn-primary">
+                Baca Selengkapnya →
+            </a>
+
+        </div>
+
+    </div>
+    {% endif %}
+
+    <!-- Daftar Berita -->
+    <div class="row">
+
+        {% for item in berita %}
+
+        <div class="col-lg-4 col-md-6 mb-4">
+
+            <div class="card h-100 shadow-sm">
+
+                {% if item.gambar %}
+                <img src="{{ item.gambar.url }}"
+                     class="card-img-top"
+                     style="height:220px;object-fit:cover;">
+                {% endif %}
+
+                <div class="card-body">
+
+                    <small class="text-muted">
+                        {{ item.tanggal }}
+                    </small>
+
+                    <h5 class="mt-2">
+
+                        <a href="{% url 'detail_berita' item.slug %}"
+                           class="text-decoration-none text-dark">
+
+                            {{ item.judul }}
+
+                        </a>
+
+                    </h5>
+
+                    <p>
+
+                        {{ item.isi|truncatewords:20 }}
+
+                    </p>
+
+                </div>
+
+                <div class="card-footer bg-white border-0">
+
+                    <a href="{% url 'detail_berita' item.slug %}"
+                       class="btn btn-outline-primary">
+
+                        Baca Selengkapnya
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="text-center">
+
+            <h4>Belum ada berita.</h4>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Pagination -->
+    <nav class="mt-4">
+
+        <ul class="pagination justify-content-center">
+
+            {% if berita.has_previous %}
+            <li class="page-item">
+                <a class="page-link"
+                   href="?page={{ berita.previous_page_number }}">
+                    Sebelumnya
+                </a>
+            </li>
+            {% endif %}
+
+            <li class="page-item active">
+                <span class="page-link">
+                    {{ berita.number }}
+                </span>
+            </li>
+
+            {% if berita.has_next %}
+            <li class="page-item">
+                <a class="page-link"
+                   href="?page={{ berita.next_page_number }}">
+                    Berikutnya
+                </a>
+            </li>
+            {% endif %}
+
+        </ul>
+
+    </nav>
+
+</div>
+
+{% endblock %}
